@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一年级数学速算练习题</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 15mm 15mm;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "KaiTi", "STKaiti", "SimSun", "Microsoft YaHei", serif;
+    padding: 15mm;
+    color: #333;
+  }
+  .page {
+    width: 180mm;
+    margin: 0 auto;
+    page-break-after: always;
+  }
+  h1 {
+    text-align: center;
+    font-size: 24pt;
+    letter-spacing: 6px;
+    margin-bottom: 6mm;
+    font-weight: bold;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12pt;
+    margin-bottom: 6mm;
+    padding: 0 4mm;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  td {
+    padding: 3.8mm 2mm;
+    font-size: 16pt;
+    font-family: "Times New Roman", "KaiTi", serif;
+    text-align: left;
+    width: 25%;
+  }
+  td .eq {
+    display: inline-block;
+    letter-spacing: 2px;
+  }
+  td .answer-blank {
+    display: inline-block;
+    width: 36px;
+    border-bottom: 1.5px solid #333;
+    margin-left: 2px;
+    text-align: center;
+  }
+  .answer-page td .answer-blank {
+    border-bottom: none;
+    font-weight: bold;
+    color: #c00;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  .no-print {
+    text-align: center;
+    margin-bottom: 8mm;
+  }
+  .no-print button {
+    padding: 8px 24px;
+    font-size: 14pt;
+    cursor: pointer;
+    background: #4a90d9;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+  }
+  .no-print button:hover { background: #357abd; }
+  @media print {
+    .no-print { display: none; }
+    body { padding: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print">
+  <button onclick="window.print()">🖨️ 打印 / 导出PDF</button>
+  <p style="margin-top:6px; font-size:10pt; color:#888;">点击按钮打印或另存为PDF</p>
+</div>
+
+<script>
+function rand(a, b) {
+  return Math.floor(Math.random() * (b - a + 1)) + a;
+}
+
+function genQuestion() {
+  const isAdd = Math.random() < 0.5;
+  if (isAdd) {
+    let a = rand(0, 18);
+    let b = rand(1, 20 - a);
+    return { text: a + ' + ' + b + ' = ', answer: a + b };
+  } else {
+    let a = rand(1, 20);
+    let b = rand(0, a);
+    return { text: a + ' − ' + b + ' = ', answer: a - b };
+  }
+}
+
+function genQuestions(count) {
+  const qs = [];
+  for (let i = 0; i < count; i++) qs.push(genQuestion());
+  return qs;
+}
+
+function render() {
+  const count = 24;
+  const cols = 4;
+  const questions = genQuestions(count);
+
+  // 题目页
+  const qTbody = document.getElementById('question-body');
+  qTbody.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const rowIdx = Math.floor(i / cols);
+    if (i % cols === 0) {
+      const tr = document.createElement('tr');
+      tr.id = 'qr-' + rowIdx;
+      qTbody.appendChild(tr);
+    }
+    const tr = document.getElementById('qr-' + rowIdx);
+    const td = document.createElement('td');
+    td.innerHTML = '<span class="eq">' + questions[i].text + '</span><span class="answer-blank">&nbsp;</span>';
+    tr.appendChild(td);
+  }
+
+  // 答案页
+  const aTbody = document.getElementById('answer-body');
+  aTbody.innerHTML = '';
+  for (let i = 0; i < count; i++) {
+    const rowIdx = Math.floor(i / cols);
+    if (i % cols === 0) {
+      const tr = document.createElement('tr');
+      tr.id = 'ar-' + rowIdx;
+      aTbody.appendChild(tr);
+    }
+    const tr = document.getElementById('ar-' + rowIdx);
+    const td = document.createElement('td');
+    td.innerHTML = '<span class="eq">' + questions[i].text + '</span><span class="answer-blank">' + questions[i].answer + '</span>';
+    tr.appendChild(td);
+  }
+}
+
+window.onload = render;
+</script>
+
+<div class="page">
+  <h1>一年级数学速算练习题</h1>
+  <div class="info-row">
+    <span>姓名：___________</span>
+    <span>日期：___________</span>
+    <span>用时：___________</span>
+    <span>得分：___________</span>
+  </div>
+  <table>
+    <tbody id="question-body"></tbody>
+  </table>
+</div>
+
+<div class="page page-break">
+  <h1>一年级数学速算练习题（答案）</h1>
+  <div class="info-row">
+    <span>姓名：___________</span>
+    <span>日期：___________</span>
+    <span>用时：___________</span>
+    <span>得分：___________</span>
+  </div>
+  <table class="answer-page">
+    <tbody id="answer-body"></tbody>
+  </table>
+</div>
+
+</body>
+</html>
